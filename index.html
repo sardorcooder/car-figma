@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AutoCatalog — Mashinalar Katalogi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">Auto<span>Catalog</span></div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Qidiruv</h4>
+        <input id="searchInput" type="search" placeholder="Model yoki kalit so'z..." />
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Tur</h4>
+        <div class="checkboxes" id="typeFilters">
+          <!-- dynamically populated -->
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Narx</h4>
+        <div class="range-row">
+          <input id="minPrice" type="number" placeholder="Min $" />
+          <input id="maxPrice" type="number" placeholder="Max $" />
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Yil</h4>
+        <div class="range-row">
+          <input id="minYear" type="number" placeholder="Min" />
+          <input id="maxYear" type="number" placeholder="Max" />
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Yoqilg‘i</h4>
+        <div class="chips" id="fuelChips">
+          <!-- dynamic -->
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4>Transmissiya</h4>
+        <div class="chips" id="transChips">
+          <!-- dynamic -->
+        </div>
+      </div>
+
+      <div class="sidebar-section actions">
+        <button id="applyFilters" class="btn primary">Filter qo‘llash</button>
+        <button id="clearFilters" class="btn ghost">Tozalash</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <small>© 2025 AutoCatalog</small>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="left">
+          <button id="openSidebar" class="icon-btn" aria-label="Open filters">☰</button>
+          <h2>Natijalar</h2>
+          <div class="meta" id="resultsMeta">0 ta natija</div>
+        </div>
+
+        <div class="controls">
+          <label class="sort">
+            Saralash:
+            <select id="sortSelect">
+              <option value="relevance">Oʻzgacha</option>
+              <option value="price-asc">Narx: o'sish</option>
+              <option value="price-desc">Narx: kamayish</option>
+              <option value="year-desc">Yil: yangi</option>
+              <option value="year-asc">Yil: eski</option>
+            </select>
+          </label>
+
+          <div class="view-toggle">
+            <button id="gridView" class="icon-btn active" aria-label="Grid view">▦</button>
+            <button id="listView" class="icon-btn" aria-label="List view">☰</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- GRID + CARDS -->
+      <section class="content">
+        <div id="cardsGrid" class="cards-grid" role="list"></div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for details -->
+  <div id="detailModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalClose"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+      <div class="modal-body" id="modalBody">
+        <!-- populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
